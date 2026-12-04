@@ -107,13 +107,21 @@ The template uses a read-only root filesystem, drops all Linux capabilities, ena
 
 | Setting | Template default |
 |---|---|
-| Image | `ghcr.io/prusa3d/prusa-connect:0.1.0-beta.1` |
+| Image | `ghcr.io/prusa3d/prusa-connect:0.1.0-beta.3` |
 | Host port | `8080` (editable during installation) |
 | Container port | `8080/tcp` |
 | Network | Bridge |
 | Writable paths | `/config/config.d`, `/data`, `/files`, `/storage`, `/tmp` |
 
-Prusa publishes prereleases under exact tags and does not move `latest` for beta versions. This template is temporarily pinned to the initial published beta so fresh installs can pull it. When Prusa releases a stable image with a `latest` tag, the template can switch to that tag for new installs. **Existing pinned installs must change the Repository field once** to start tracking that channel. Unraid can then detect new official image versions; this template does not automatically install updates.
+Prusa publishes prereleases under exact tags and does not move `latest` for beta versions. This template is pinned to a specific beta release so fresh installations get a predictable version. Prusa also offers a moving `beta` tag, but this template intentionally uses an explicit version. When Prusa releases a stable image with a `latest` tag, the template can switch to that tag for new installs. **Existing pinned installations must change the Repository field for each new beta release** (or select a moving tag themselves). Unraid can then detect new official image versions; this template does not automatically install updates.
+
+### Upgrade warning for 0.1.0-beta.3
+
+**Back up all existing Prusa Connect appdata before upgrading.** This release migrates its database; older versions refuse to open the upgraded database. Downgrading requires restoring the pre-upgrade backup, not merely changing the image tag.
+
+For installations exposed through a reverse proxy, beta.3 has stricter Host and origin protections. If the site is refused with HTTP 403 (HOST_REFUSED or CROSS_ORIGIN_REFUSED), add the HTTPS public origin to `core.api.allowed_origins` in Settings → Server → Network (or the base configuration file). Do not disable these security protections.
+
+See [upstream beta.3 release notes](https://github.com/prusa3d/prusa-connect/releases/tag/v0.1.0-beta.3).
 
 ## Support
 
