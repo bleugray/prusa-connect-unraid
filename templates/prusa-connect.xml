@@ -8,7 +8,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/bleugray/prusa-connect-unraid/issues</Support>
   <Project>https://github.com/prusa3d/prusa-connect</Project>
-  <Overview>Self-hosted local Prusa Connect server for managing Prusa 3D printers on your LAN without relying on Prusa's cloud. Uses Prusa Research's official Docker image. First-time setup is completed in the browser. This Unraid template is independently maintained and not officially maintained by Prusa Research.</Overview>
+  <Overview>Self-hosted local Prusa Connect server for managing Prusa 3D printers on your LAN without relying on Prusa's cloud. Uses Prusa Research's official Docker image. First-time setup is completed using the browser-based setup wizard. This Unraid template is independently maintained and not officially maintained by Prusa Research.</Overview>
   <Category>Tools:Utilities</Category>
   <Icon>https://raw.githubusercontent.com/prusa3d/prusa-connect/main/frontend/public/icons/icon-512.png</Icon>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
