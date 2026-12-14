@@ -107,7 +107,7 @@ The template uses a read-only root filesystem, drops all Linux capabilities, ena
 
 | Setting | Template default |
 |---|---|
-| Image | `ghcr.io/prusa3d/prusa-connect:0.1.0-beta.3` |
+| Image | `ghcr.io/prusa3d/prusa-connect:0.1.0-beta.4` |
 | Host port | `8080` (editable during installation) |
 | Container port | `8080/tcp` |
 | Network | Bridge |
@@ -122,6 +122,15 @@ Prusa publishes prereleases under exact tags and does not move `latest` for beta
 For installations exposed through a reverse proxy, beta.3 has stricter Host and origin protections. If the site is refused with HTTP 403 (HOST_REFUSED or CROSS_ORIGIN_REFUSED), add the HTTPS public origin to `core.api.allowed_origins` in Settings → Server → Network (or the base configuration file). Do not disable these security protections.
 
 See [upstream beta.3 release notes](https://github.com/prusa3d/prusa-connect/releases/tag/v0.1.0-beta.3).
+
+### Upgrade notes for 0.1.0-beta.4
+
+- Prusa Connect beta.4 introduces stronger extension and browser security controls, plus more explicit rules for replacing uploaded files.
+- **Docker networking:** Settings → Server → Network now offers **Address for printers**, which can be set to a LAN-reachable host or proxy address rather than Docker's internal bridge address. Confirm printer connectivity after changing it.
+- **Rollback caution:** If beta.4 stores a new `printer_address` in `config.d/resources.json`, an older build will refuse to start until that member is removed. Keep a compatible backup before downgrading.
+- For users pinned to an explicit version, update the Unraid Docker Repository field manually. A Community Apps template change does not rewrite an existing installation.
+
+[Official beta.4 release notes](https://github.com/prusa3d/prusa-connect/releases/tag/v0.1.0-beta.4)
 
 ## Support
 
